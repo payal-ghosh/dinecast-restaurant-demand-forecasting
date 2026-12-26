@@ -1,0 +1,14 @@
+# Handoff
+
+**What it is:** a local seven-day portion forecaster. Python, pandas, scikit-learn, Streamlit. Nothing is deployed.
+
+**Layout:** `run.py` (commands), `app.py` (dashboard), `src/dinecast/` with `data.py` (validation, eligibility), `model.py` (methods, backtest), `store.py` (versioned storage, export), `fixtures.py` (synthetic data), `cli.py`.
+
+**Run and test:** see the README.
+
+**Decisions**
+- Run and dataset IDs are derived from their inputs. Training twice recomputes the output and fails if it differs.
+- Closures affect predictions only through the calendar, so an unplanned closure cannot leak into the backtest.
+- Tests use the standard library's `unittest`.
+
+**Done:** F01 to F10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).

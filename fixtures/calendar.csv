@@ -1,0 +1,16 @@
+date,outlet_id,is_open
+2026-04-10,OUT-B,false
+2026-05-21,OUT-A,true
+2026-05-22,OUT-A,true
+2026-05-23,OUT-A,false
+2026-05-24,OUT-A,true
+2026-05-25,OUT-A,true
+2026-05-26,OUT-A,true
+2026-05-27,OUT-A,true
+2026-05-21,OUT-B,true
+2026-05-22,OUT-B,true
+2026-05-23,OUT-B,true
+2026-05-24,OUT-B,true
+2026-05-25,OUT-B,true
+2026-05-26,OUT-B,true
+2026-05-27,OUT-B,true
