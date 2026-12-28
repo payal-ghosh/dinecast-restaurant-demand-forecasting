@@ -4,6 +4,8 @@
 
 **Layout:** `run.py` (commands), `app.py` (dashboard), `src/dinecast/` with `data.py` (validation, eligibility), `model.py` (methods, backtest), `store.py` (versioned storage, export), `fixtures.py` (synthetic data), `cli.py`.
 
+**Look:** neutral surfaces, thin borders and tinted status labels, modelled on the ReUI component library (reui.io). None of its code is used. Light and dark follow the system setting.
+
 **Run and test:** see the README.
 
 **Decisions**

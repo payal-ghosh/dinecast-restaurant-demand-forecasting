@@ -68,7 +68,7 @@ selected = forecast[(forecast["outlet_id"] == outlet) & (forecast["item_id"] == 
 ahead = selected.assign(date=[data.parse_date(d) for d in selected["date"]]).set_index("date")
 st.subheader("Forecast")
 chart = pd.concat([history.tail(56), ahead[["forecast"]].rename(columns={"forecast": "Forecast"})])
-st.line_chart(chart, y_label="Portions", color=["#1f5fa8", "#c2410c"])
+st.container(border=True).line_chart(chart, y_label="Portions", color=["#257de0", "#f47230"])
 defaulted = [d.split(" ", 1)[0] for d in manifest["calendar_defaulted_open"] if d.split(" ", 1)[1] == outlet]
 if defaulted:
     st.info(f"No opening calendar for {', '.join(defaulted)}. The outlet is assumed open.")

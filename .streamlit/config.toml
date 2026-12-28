@@ -8,3 +8,26 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "viewer"
+
+[theme]
+font = "Inter, 'Segoe UI', sans-serif"
+baseFontSize = 14
+baseRadius = "0.5rem"
+showWidgetBorder = true
+headingFontWeights = [600, 600, 600]
+headingFontSizes = ["1.6rem", "1.15rem", "1rem"]
+chartCategoricalColors = ["#257de0", "#f47230", "#00a888"]
+
+[theme.light]
+primaryColor = "#171717"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f5f5"
+textColor = "#0a0a0a"
+borderColor = "#e5e5e5"
+
+[theme.dark]
+primaryColor = "#e5e5e5"
+backgroundColor = "#0a0a0a"
+secondaryBackgroundColor = "#1c1c1c"
+textColor = "#fafafa"
+borderColor = "#2b2b2b"
