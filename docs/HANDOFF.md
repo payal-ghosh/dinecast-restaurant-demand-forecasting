@@ -13,6 +13,10 @@
 - Closures affect predictions only through the calendar, so an unplanned closure cannot leak into the backtest.
 - Tests use the standard library's `unittest`.
 
+**Public version:** `cloud_app.py`. `.streamlit/config.toml` must not set a port, because Streamlit's service expects its own; `tests/test_cloud.py` checks this. Use `run.py view` locally: plain `streamlit run` listens on every network interface.
+
+**Demo page:** `docs/index.html`, `demo.mp4` and `demo.jpg`. It stands alone and belongs to this project only. GitHub Pages can serve it from the `docs` folder of `work/initial-build`; after that, every push to the branch updates it.
+
 **Done:** F01 to F10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
 
 **Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.

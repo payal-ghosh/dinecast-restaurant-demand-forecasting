@@ -1,6 +1,7 @@
 """Analyst commands. The dashboard never imports or trains."""
 import argparse
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,6 +33,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="run.py", description="DineCast local forecasting")
     parser.add_argument("--store", type=Path, default=default_store())
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("view", help="open the read-only page on this computer only")
     commands.add_parser("demo", help="import the synthetic fixture and train")
     commands.add_parser("fixtures", help="regenerate the synthetic fixture files")
     commands.add_parser("train", help="train on the active dataset")
@@ -45,6 +47,9 @@ def main(argv=None):
     export.add_argument("--outlet")
     export.add_argument("--item")
     args = parser.parse_args(argv)
+    if args.command == "view":
+        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(ROOT / "app.py"),
+                                "--server.address", "127.0.0.1", "--server.port", "8601"])
     store = Store(args.store)
     try:
         if args.command == "fixtures":

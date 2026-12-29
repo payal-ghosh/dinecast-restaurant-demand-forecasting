@@ -1,6 +1,6 @@
 # DineCast
 
-[Watch the recorded demo](https://payal-ghosh.github.io/project-demos/#dinecast)
+[Watch the DineCast demo](https://payal-ghosh.github.io/dinecast-restaurant-demand-forecasting/)
 
 DineCast estimates how many portions of each menu item a restaurant outlet will sell on each of the next seven days. An analyst imports order history and trains from the command line. A planner reads the result in a browser and downloads it as CSV.
 
@@ -22,7 +22,7 @@ Installation needs the internet. Everything after it runs offline.
 
 ```powershell
 python run.py demo
-python -m streamlit run app.py
+python run.py view
 ```
 
 Open http://127.0.0.1:8601. The server listens on this computer only and has no login, because it only reads.
@@ -62,6 +62,10 @@ python -m tests.bench
 ```
 
 [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) links each requirement to its test and lists what is unverified.
+
+## Host a public demo
+
+`cloud_app.py` is the entry point for Streamlit Community Cloud. It builds the made-up demo data on the first visit, then shows the same read-only page. Choose this repository, branch `work/initial-build`, file `cloud_app.py` and Python 3.12. It has been tested on this project's own computer, not yet on the service.
 
 ## Limitations
 
