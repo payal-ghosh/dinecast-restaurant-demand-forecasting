@@ -1,5 +1,7 @@
 # DineCast
 
+[Watch the recorded demo](https://payal-ghosh.github.io/project-demos/#dinecast)
+
 DineCast estimates how many portions of each menu item a restaurant outlet will sell on each of the next seven days. An analyst imports order history and trains from the command line. A planner reads the result in a browser and downloads it as CSV.
 
 **Status:** working local prototype, tested only on synthetic data. It has never been used by a restaurant and makes no claim about accuracy on real orders or inventory savings.
