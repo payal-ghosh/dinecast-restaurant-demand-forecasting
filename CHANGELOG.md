@@ -5,3 +5,4 @@
 - Same-weekday baseline, pooled random forest, three-block backtest and one holdout week.
 - Read-only planner dashboard and CSV export.
 - Light and dark styling modelled on ReUI.
+- Refined responsive ReUI-inspired layouts and verified desktop, phone, dark mode and core workflows.

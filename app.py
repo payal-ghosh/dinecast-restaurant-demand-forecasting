@@ -2,6 +2,7 @@
 import sys
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -14,6 +15,7 @@ LABELS = {"seasonal_naive": "Same weekday last week", "random_forest": "Random f
 
 st.set_page_config(page_title="DineCast", layout="wide")
 st.title("DineCast: portions for the next seven days")
+st.caption("Kitchen planning / Seven-day outlook")
 
 
 def metric_table(rows):
@@ -61,14 +63,28 @@ history = pd.DataFrame([{"date": r["service_date"], "Observed": r["units"]} for 
                         if (r["outlet_id"], r["item_id"]) == (outlet, item)]).set_index("date")
 if coverage["status"] != "eligible":
     st.warning(f"No forecast for this series: {coverage['reason']}.")
-    st.line_chart(history.tail(56), y_label="Portions")
+    st.altair_chart(alt.Chart(history.tail(56).reset_index()).mark_line(color="#257de0").encode(
+        x=alt.X("date:T", title=None), y=alt.Y("Observed:Q", title="Portions"),
+    ).properties(height=280))
     st.stop()
 
 selected = forecast[(forecast["outlet_id"] == outlet) & (forecast["item_id"] == item)]
 ahead = selected.assign(date=[data.parse_date(d) for d in selected["date"]]).set_index("date")
+total, peak, closed = st.columns(3)
+total.metric("Portions to plan", f"{ahead['planning_units'].sum():,}", border=True)
+peak.metric("Busiest day", ahead['planning_units'].idxmax().strftime("%a %d %b"), border=True)
+closed.metric("Scheduled closures", sum(not calendar.get((d, outlet), True) for d in ahead.index), border=True)
 st.subheader("Forecast")
 chart = pd.concat([history.tail(56), ahead[["forecast"]].rename(columns={"forecast": "Forecast"})])
-st.container(border=True).line_chart(chart, y_label="Portions", color=["#257de0", "#f47230"])
+# Keep wheel and touch scrolling with the page; the chart needs hover, not zoom.
+points = chart.rename_axis("Date").reset_index().melt("Date", var_name="Series", value_name="Portions")
+plot = alt.Chart(points).mark_line(strokeWidth=2).encode(
+    x=alt.X("Date:T", title=None), y=alt.Y("Portions:Q", scale=alt.Scale(zero=True)),
+    color=alt.Color("Series:N", scale=alt.Scale(domain=["Observed", "Forecast"], range=["#257de0", "#f47230"]),
+                    legend=alt.Legend(orient="top")),
+    tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Series:N", alt.Tooltip("Portions:Q", format=".2f")],
+).properties(height=280)
+st.container(border=True).altair_chart(plot)
 defaulted = [d.split(" ", 1)[0] for d in manifest["calendar_defaulted_open"] if d.split(" ", 1)[1] == outlet]
 if defaulted:
     st.info(f"No opening calendar for {', '.join(defaulted)}. The outlet is assumed open.")

@@ -14,3 +14,5 @@
 - Tests use the standard library's `unittest`.
 
 **Done:** F01 to F10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
+
+**Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.

@@ -67,3 +67,5 @@ python -m tests.bench
 - No holidays, weather, promotions, prediction intervals or supplier lead times.
 - Closures count as known in advance only if they are in the calendar file.
 - New items cannot be forecast until they have 84 days of history.
+
+**Latest interface checks:** [Desktop, phone and dark mode](docs/UI_VERIFICATION.md), with updated screenshots.
