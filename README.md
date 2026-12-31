@@ -74,4 +74,4 @@ python -m tests.bench
 - Closures count as known in advance only if they are in the calendar file.
 - New items cannot be forecast until they have 84 days of history.
 
-**Latest interface checks:** [Desktop, phone and dark mode](docs/UI_VERIFICATION.md), with updated screenshots.
+**Latest interface checks:** [Desktop and phone](docs/UI_VERIFICATION.md), with updated screenshots.

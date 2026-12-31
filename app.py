@@ -7,15 +7,17 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
-from dinecast import data  # noqa: E402
+from dinecast import data, pictures  # noqa: E402
 from dinecast.cli import default_store  # noqa: E402
 from dinecast.store import Store, export_csv  # noqa: E402
 
 LABELS = {"seasonal_naive": "Same weekday last week", "random_forest": "Random forest"}
 
 st.set_page_config(page_title="DineCast", layout="wide")
-st.title("DineCast: portions for the next seven days")
-st.caption("Kitchen planning / Seven-day outlook")
+st.html("<style>[data-testid=stTable] table, [data-testid=stMetric] { background: #fff8de; } [data-testid=stTable] th { color: #5a1130; }"
+        " [data-testid=stCaptionContainer] * { color: #5a1130 !important; }</style>")
+words, plate = st.columns([5, 4], gap="large", vertical_alignment="center")
+words.title("How much to cook this week")
 
 
 def metric_table(rows):
@@ -50,27 +52,29 @@ if manifest["candidate"]["status"] == "failed":
     st.warning(f"The random forest failed ({manifest['candidate']['error']}), so it was not compared.")
 
 pairs = [(c["outlet_id"], c["item_id"]) for c in quality["coverage"]]
-left, right = st.columns(2)
+left, right = words.columns(2)
 outlet = left.selectbox("Outlet", sorted({o for o, _ in pairs}))
 item = right.selectbox("Item", sorted(i for o, i in pairs if o == outlet))
 coverage = next(c for c in quality["coverage"] if (c["outlet_id"], c["item_id"]) == (outlet, item))
 
-st.markdown(f"**Source:** {manifest['source']}  \n"
-            f"**Trained through:** {manifest['cutoff']} · **Units:** observed portions ordered per day  \n"
-            f"**Method:** {LABELS[manifest['selected_model']]} · **Version:** `{manifest['run_id']}`")
+words.markdown(f"**Source:** {manifest['source']}  \n"
+               f"**Trained through:** {manifest['cutoff']} · **Units:** observed portions ordered per day  \n"
+               f"**Method:** {LABELS[manifest['selected_model']]} · **Version:** `{manifest['run_id']}`")
 
 history = pd.DataFrame([{"date": r["service_date"], "Observed": r["units"]} for r in orders
                         if (r["outlet_id"], r["item_id"]) == (outlet, item)]).set_index("date")
 if coverage["status"] != "eligible":
     st.warning(f"No forecast for this series: {coverage['reason']}.")
-    st.altair_chart(alt.Chart(history.tail(56).reset_index()).mark_line(color="#257de0").encode(
+    st.altair_chart(alt.Chart(history.tail(56).reset_index()).mark_line(color="#5a1130").encode(
         x=alt.X("date:T", title=None), y=alt.Y("Observed:Q", title="Portions"),
     ).properties(height=280))
     st.stop()
 
 selected = forecast[(forecast["outlet_id"] == outlet) & (forecast["item_id"] == item)]
 ahead = selected.assign(date=[data.parse_date(d) for d in selected["date"]]).set_index("date")
-total, peak, closed = st.columns(3)
+week = [(f"{d:%a}", int(units), calendar.get((d, outlet), True)) for d, units in ahead["planning_units"].items()]
+plate.markdown(pictures.thali(week, item), unsafe_allow_html=True)  # st.html drops SVG; the names are escaped
+total, peak, closed = words.columns(3)
 total.metric("Portions to plan", f"{ahead['planning_units'].sum():,}", border=True)
 peak.metric("Busiest day", ahead['planning_units'].idxmax().strftime("%a %d %b"), border=True)
 closed.metric("Scheduled closures", sum(not calendar.get((d, outlet), True) for d in ahead.index), border=True)
@@ -78,13 +82,13 @@ st.subheader("Forecast")
 chart = pd.concat([history.tail(56), ahead[["forecast"]].rename(columns={"forecast": "Forecast"})])
 # Keep wheel and touch scrolling with the page; the chart needs hover, not zoom.
 points = chart.rename_axis("Date").reset_index().melt("Date", var_name="Series", value_name="Portions")
-plot = alt.Chart(points).mark_line(strokeWidth=2).encode(
+plot = alt.Chart(points).mark_line(strokeWidth=4).encode(
     x=alt.X("Date:T", title=None), y=alt.Y("Portions:Q", scale=alt.Scale(zero=True)),
-    color=alt.Color("Series:N", scale=alt.Scale(domain=["Observed", "Forecast"], range=["#257de0", "#f47230"]),
+    color=alt.Color("Series:N", scale=alt.Scale(domain=["Observed", "Forecast"], range=["#5a1130", "#0b7a55"]),
                     legend=alt.Legend(orient="top")),
     tooltip=[alt.Tooltip("Date:T", format="%d %b %Y"), "Series:N", alt.Tooltip("Portions:Q", format=".2f")],
-).properties(height=280)
-st.container(border=True).altair_chart(plot)
+).properties(height=300, background="#fff8de", padding={"left": 18, "right": 18, "top": 18, "bottom": 18})
+st.altair_chart(plot)
 defaulted = [d.split(" ", 1)[0] for d in manifest["calendar_defaulted_open"] if d.split(" ", 1)[1] == outlet]
 if defaulted:
     st.info(f"No opening calendar for {', '.join(defaulted)}. The outlet is assumed open.")
@@ -96,6 +100,10 @@ st.table(pd.DataFrame({"Date": [f"{d:%a %d %b %Y}" for d in ahead.index],
 st.download_button("Download these seven days (CSV)",
                    export_csv(manifest, forecast, outlet, item).encode("utf-8-sig"),
                    file_name=f"dinecast_{manifest['run_id']}.csv", mime="text/csv")
+
+st.subheader(f"Everything {outlet} cooks this week")
+kitchen = forecast[forecast["outlet_id"] == outlet].groupby("item_id")["planning_units"].sum()
+st.markdown(pictures.pots([(name, int(units)) for name, units in kitchen.items()]), unsafe_allow_html=True)
 
 st.subheader("How the methods compared")
 st.write("Average error across three earlier weeks. Lower is better. The simpler method wins a tie.")

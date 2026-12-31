@@ -8,25 +8,20 @@ gatherUsageStats = false
 toolbarMode = "viewer"
 
 [theme]
-font = "Inter, 'Segoe UI', sans-serif"
-baseFontSize = 14
-baseRadius = "0.5rem"
-buttonRadius = "0.5rem"
-showWidgetBorder = true
-headingFontWeights = [600, 600, 600]
-headingFontSizes = ["1.6rem", "1.15rem", "1rem"]
-chartCategoricalColors = ["#257de0", "#f47230", "#00a888"]
-
-[theme.light]
-primaryColor = "#171717"
-backgroundColor = "#fafafa"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#0a0a0a"
-borderColor = "#e5e5e5"
-
-[theme.dark]
-primaryColor = "#e5e5e5"
-backgroundColor = "#0a0a0a"
-secondaryBackgroundColor = "#1c1c1c"
-textColor = "#fafafa"
-borderColor = "#2b2b2b"
+base = "light"
+font = "Mukta:https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap, 'Segoe UI', sans-serif"
+headingFont = "'Baloo Da 2':https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&display=swap, 'Segoe UI', sans-serif"
+baseFontSize = 16
+baseRadius = "1.4rem"
+buttonRadius = "full"
+showWidgetBorder = false
+headingFontWeights = [800, 700, 700]
+headingFontSizes = ["3.4rem", "2.1rem", "1.4rem"]
+metricValueFontSize = "1.8rem"
+metricValueFontWeight = 700
+primaryColor = "#b3123f"
+backgroundColor = "#ffb81c"
+secondaryBackgroundColor = "#fff8de"
+textColor = "#5a1130"
+borderColor = "#e39a00"
+chartCategoricalColors = ["#5a1130", "#0b7a55"]

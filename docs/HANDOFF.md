@@ -4,7 +4,7 @@
 
 **Layout:** `run.py` (commands), `app.py` (dashboard), `src/dinecast/` with `data.py` (validation, eligibility), `model.py` (methods, backtest), `store.py` (versioned storage, export), `fixtures.py` (synthetic data), `cli.py`.
 
-**Look:** neutral surfaces, thin borders and tinted status labels, modelled on the ReUI component library (reui.io). None of its code is used. Light and dark follow the system setting.
+**Look:** turmeric yellow and maroon, round Baloo lettering. The week is drawn as a thali: each bowl is a day, and more portions make a bigger bowl. One pot for each dish shows the whole kitchen. Both pictures are SVG from `pictures.py`; colours and fonts are in `.streamlit/config.toml`. There is one colour scheme, not a dark one. Fonts load from Google Fonts, with a system font as the fallback.
 
 **Run and test:** see the README.
 
@@ -19,4 +19,4 @@
 
 **Done:** F01 to F10. **Open:** the list at the end of [REQUIREMENTS.md](REQUIREMENTS.md).
 
-**Latest interface checks:** [Desktop, phone and dark mode](UI_VERIFICATION.md), with updated screenshots.
+**Latest interface checks:** [Desktop and phone](UI_VERIFICATION.md), with updated screenshots.
