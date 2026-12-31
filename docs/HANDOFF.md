@@ -1,6 +1,6 @@
 # Handoff
 
-**What it is:** a local seven-day portion forecaster. Python, pandas, scikit-learn, Streamlit. Nothing is deployed.
+**What it is:** a local seven-day portion forecaster. Python, pandas, scikit-learn, Streamlit. The app is live at https://payal-dinecast.streamlit.app.
 
 **Layout:** `run.py` (commands), `app.py` (dashboard), `src/dinecast/` with `data.py` (validation, eligibility), `model.py` (methods, backtest), `store.py` (versioned storage, export), `fixtures.py` (synthetic data), `cli.py`.
 

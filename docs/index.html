@@ -18,6 +18,7 @@
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem 2rem; margin: 1.1rem 0 0; }
   dt { font-size: .85rem; font-weight: 500; color: var(--quiet); } dd { margin: 0; }
   .note { padding: .9rem 1.1rem; border-radius: .875rem; background: var(--muted); max-width: none; }
+  .try a { display: inline-block; margin-right: .75rem; padding: .55rem 1.1rem; border-radius: .625rem; background: var(--foreground); color: var(--background); text-decoration: none; }
   footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--quiet); font-size: .9rem; }
 </style>
 </head>
@@ -28,6 +29,7 @@
   <p class="note">This is a prototype running on made-up data. No business uses it.</p>
 </header>
 <main>
+  <p class="try"><a href="https://payal-dinecast.streamlit.app">Try DineCast</a> If it is asleep, press the wake button and wait about a minute.</p>
   <video controls muted playsinline preload="none" poster="demo.jpg" src="demo.mp4" aria-label="DineCast screen recording: choosing an outlet and dish, the forecast chart, the daily portions and the method comparison"></video>
   <dl>
     <div><dt>Worth noticing</dt><dd>A machine-learning model is used only if it beats simply repeating last week, tested on weeks it had not seen.</dd></div>
